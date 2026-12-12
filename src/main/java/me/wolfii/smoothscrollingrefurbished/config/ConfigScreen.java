@@ -201,8 +201,13 @@ public class ConfigScreen extends OptionsSubScreen {
             }
 
             @Override
-            public void extractContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered, float a) {
+            public void extractContent(GuiGraphicsExtractor graphics, boolean hovered) {
                 graphics.text(Minecraft.getInstance().font, this.text, this.getContentX() + 4, this.getContentYMiddle() - 4, 0xFFFFFFFF, true);
+            }
+
+            @Override
+            public boolean isMouseOver(final double mx, final double my) {
+                return false;
             }
         }
     }

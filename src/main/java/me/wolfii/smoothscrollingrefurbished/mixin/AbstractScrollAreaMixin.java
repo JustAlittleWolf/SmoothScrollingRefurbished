@@ -3,14 +3,13 @@ package me.wolfii.smoothscrollingrefurbished.mixin;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import me.wolfii.smoothscrollingrefurbished.ScrollMath;
 import me.wolfii.smoothscrollingrefurbished.config.Config;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.AbstractScrollArea;
 import net.minecraft.resources.Identifier;
-import net.minecraft.util.Mth;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
@@ -57,8 +56,8 @@ public abstract class AbstractScrollAreaMixin {
     @WrapMethod(
         method = "extractScrollbar"
     )
-    private void manipulateScrollAmount(GuiGraphicsExtractor graphics, int mouseX, int mouseY, Operation<Void> original) {
-        original.call(graphics, mouseX, mouseY);
+    private void manipulateScrollAmount(GuiGraphicsExtractor graphics, Operation<Void> original) {
+        original.call(graphics);
 
         this.renderSmooth = this.scrollable();
         if (!this.renderSmooth) {
@@ -96,13 +95,13 @@ public abstract class AbstractScrollAreaMixin {
         method = "extractScrollbar",
         at = @At(
             value = "INVOKE",
-            target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lcom/mojang/renderpearl/api/pipeline/RenderPipeline;Lnet/minecraft/resources/Identifier;IIII)V",
-            ordinal = 3
+            target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lnet/minecraft/client/gui/GuiPipeline;Lnet/minecraft/resources/Identifier;IIII)V",
+            ordinal = 1
         )
     )
-    private void modifyScrollbar(GuiGraphicsExtractor instance, RenderPipeline renderPipeline, Identifier location, int x, int y, int width, int height, Operation<Void> original) {
+    private void modifyScrollbar(GuiGraphicsExtractor instance, GuiPipeline guiPipeline, Identifier location, int x, int y, int width, int height, Operation<Void> original) {
         if (!this.renderSmooth) {
-            original.call(instance, renderPipeline, location, x, y, width, height);
+            original.call(instance, guiPipeline, location, x, y, width, height);
             return;
         }
         if (this.scrollAmount < 0) {
@@ -117,7 +116,7 @@ public abstract class AbstractScrollAreaMixin {
             y += squish;
             height -= squish;
         }
-        original.call(instance, renderPipeline, location, x, y, width, height);
+        original.call(instance, guiPipeline, location, x, y, width, height);
     }
 
     @WrapOperation(
@@ -133,7 +132,7 @@ public abstract class AbstractScrollAreaMixin {
             original.call(instance, scrollAmount);
             return;
         }
-        original.call(instance, Mth.clamp(scrollAmount, 0.0, this.maxScrollAmount()));
+        original.call(instance, Math.clamp(scrollAmount, 0.0, this.maxScrollAmount()));
     }
 
     @WrapMethod(method = "setScrollAmount")
