@@ -1,0 +1,11 @@
+{
+  "smoothscrollingrefurbished.config.title": "平滑滚动重制版",
+  "modmenu.descriptionTranslation.smoothscrollingrefurbished": "让游戏中的大多数滚动条实现平滑滚动。",
+  "smoothscrollingrefurbished.options.scrolltest": "滚动我呀",
+  "smoothscrollingrefurbished.option.scrollStrength": "滚动强度",
+  "smoothscrollingrefurbished.option.scrollStrength.tooltip": "滚动滚轮时滚动条的移动幅度\n数值越高，滚动越快",
+  "smoothscrollingrefurbished.option.scrollbarFriction": "滚动条摩擦力",
+  "smoothscrollingrefurbished.option.scrollbarFriction.tooltip": "滚动条停止的快慢\n数值越高，滚动条停止得越快",
+  "smoothscrollingrefurbished.option.pushBackStrength": "回推强度",
+  "smoothscrollingrefurbished.option.pushBackStrength.tooltip": "滚动超过顶部或底部时，滚动条被推回的力度\n数值越高，滚动条的回弹幅度越小\n\n设为最大值可禁用"
+}
