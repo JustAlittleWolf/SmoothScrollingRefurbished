@@ -1,5 +1,6 @@
 {
   "smoothscrollingrefurbished.config.title": "Smooth Scrolling Refurbished",
+  "modmenu.descriptionTranslation.smoothscrollingrefurbished": "Changes most scrollbars in the game to scroll smoothly.",
   "smoothscrollingrefurbished.options.scrolltest": "Scroll meee",
   "smoothscrollingrefurbished.option.scrollStrength": "Scroll Strength",
   "smoothscrollingrefurbished.option.scrollStrength.tooltip": "How much scrolling moves the scrollbar\nHigher values makes scrolling faster",
